@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mon Blog{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="site-title"><a href="{{ url_for('index') }}">Mon Blog</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}class="active"{% endif %}>Accueil</a></li>
+                    <li><a href="{{ url_for('articles') }}" {% if request.endpoint == 'articles' %}class="active"{% endif %}>Articles</a></li>
+                    <li><a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}class="active"{% endif %}>À propos</a></li>
+                    {% if session.get('admin_logged_in') %}
+                    <li><a href="{{ url_for('admin_dashboard') }}" class="nav-admin">⚙ Admin</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Mon Blog</p>
+        </div>
+    </footer>
+</body>
+</html>

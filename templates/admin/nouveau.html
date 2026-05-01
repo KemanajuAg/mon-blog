@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Nouveau texte — Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="admin-header">
+    <div>
+      <a href="{{ url_for('admin_dashboard') }}" class="back-link">← Dashboard</a>
+      <h2>Nouveau texte</h2>
+    </div>
+  </div>
+
+  <form method="POST" enctype="multipart/form-data" class="post-form">
+    <div class="form-grid">
+      <div class="field span2">
+        <label for="titre">Titre *</label>
+        <input type="text" id="titre" name="titre" required placeholder="Titre de l'article">
+      </div>
+
+      <div class="field">
+        <label for="categorie">Catégorie *</label>
+        <select id="categorie" name="categorie" required>
+          <option value="">— Choisir —</option>
+          <option>Poésie</option>
+          <option>Roman</option>
+          <option>Réflexion</option>
+          <option>Vidéo</option>
+          <option>Autre</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="youtube">ID YouTube <span class="hint">(optionnel — ex: dQw4w9WgXcQ)</span></label>
+        <input type="text" id="youtube" name="youtube" placeholder="ID de la vidéo YouTube">
+      </div>
+
+      <div class="field span2">
+        <label for="image">Image de couverture <span class="hint">(optionnel — JPG, PNG, WebP)</span></label>
+        <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp,.gif">
+      </div>
+
+      <div class="field span2">
+        <label for="contenu">Contenu</label>
+        <textarea id="contenu" name="contenu" rows="12" placeholder="Écrivez votre texte ici…"></textarea>
+      </div>
+    </div>
+
+    <div class="form-footer">
+      <button type="submit" class="btn-primary">Publier</button>
+      <a href="{{ url_for('admin_dashboard') }}" class="btn-ghost">Annuler</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

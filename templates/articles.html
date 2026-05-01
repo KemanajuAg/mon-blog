@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Articles — Mon Blog{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h2>Articles</h2>
+    </div>
+    <div class="articles-grid">
+        {% for post in posts %}
+        <article class="card">
+            <a href="{{ url_for('article', post_id=post.id) }}" class="card-link">
+
+                {% if post.youtube %}
+                <div class="card-yt-thumb">
+                    <img src="https://img.youtube.com/vi/{{ post.youtube }}/hqdefault.jpg" alt="{{ post.titre }}">
+                    <div class="card-yt-play"></div>
+                </div>
+                {% elif post.image %}
+                <img class="card-cover"
+                     src="{{ url_for('static', filename='images/' + post.image) }}"
+                     alt="{{ post.titre }}">
+                {% endif %}
+
+                <div class="card-body">
+                    <div class="card-meta">
+                        <span class="card-category {% if post.categorie == 'Vidéo' %}video{% endif %}">
+                            {{ post.categorie }}
+                        </span>
+                        <span class="card-date">{{ post.date }}</span>
+                    </div>
+                    <h3>{{ post.titre }}</h3>
+                </div>
+            </a>
+        </article>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

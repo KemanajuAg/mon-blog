@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ post.titre }} — Mon Blog{% endblock %}
+
+{% block content %}
+<div class="article-wrap">
+    <a href="{{ url_for('articles') }}" class="back-link">← Articles</a>
+
+    <div class="article-eyebrow">
+        <span class="card-category {% if post.categorie == 'Vidéo' %}video{% endif %}">
+            {{ post.categorie }}
+        </span>
+        <span class="card-date">{{ post.date }}</span>
+    </div>
+
+    <h1>{{ post.titre }}</h1>
+
+    {% if post.youtube %}
+    <div class="yt-embed">
+        <iframe
+            src="https://www.youtube.com/embed/{{ post.youtube }}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+    {% elif post.image %}
+    <img class="article-cover"
+         src="{{ url_for('static', filename='images/' + post.image) }}"
+         alt="{{ post.titre }}">
+    {% endif %}
+
+    <div class="article-body">
+        <p>{{ post.contenu }}</p>
+    </div>
+</div>
+{% endblock %}

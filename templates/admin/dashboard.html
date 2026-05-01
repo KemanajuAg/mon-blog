@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="admin-header">
+    <div>
+      <h2>Dashboard</h2>
+      <p class="admin-sub">{{ posts|length }} article(s) publié(s)</p>
+    </div>
+    <div class="admin-actions">
+      <a href="{{ url_for('admin_nouveau') }}" class="btn-primary">+ Nouveau texte</a>
+      <a href="{{ url_for('admin_logout') }}" class="btn-ghost">Déconnexion</a>
+    </div>
+  </div>
+
+  {% if posts %}
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Titre</th>
+          <th>Catégorie</th>
+          <th>Date</th>
+          <th>Média</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for post in posts %}
+        <tr>
+          <td>
+            <a href="{{ url_for('article', post_id=post.id) }}" target="_blank" class="table-link">
+              {{ post.titre }}
+            </a>
+          </td>
+          <td><span class="cat-badge {% if post.categorie == 'Vidéo' %}video{% endif %}">{{ post.categorie }}</span></td>
+          <td class="muted">{{ post.date }}</td>
+          <td class="muted">
+            {% if post.youtube %}🎬 YouTube
+            {% elif post.image %}🖼 Image
+            {% else %}—{% endif %}
+          </td>
+          <td>
+            <form method="POST" action="{{ url_for('admin_supprimer', post_id=post.id) }}"
+                  onsubmit="return confirm('Supprimer cet article ?')">
+              <button type="submit" class="btn-delete">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty-state">Aucun article pour l'instant. <a href="{{ url_for('admin_nouveau') }}">Créer le premier →</a></p>
+  {% endif %}
+</div>
+{% endblock %}
